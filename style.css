@@ -1,0 +1,109 @@
+/* Exercise-book theme: graph paper with blue and red pens */
+:root {
+  --paper: #f7faff;
+  --grid: #d8e4f5;
+  --ink: #1d2433;
+  --blue: #1f4fd1;
+  --red: #d12f45;
+  --win: #ffe76a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--ink);
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+main {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+}
+
+.scores {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.scores strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.x { color: var(--blue); }
+.o { color: var(--red); }
+
+#status {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+/* The gap over a dark background draws the classic # lines */
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: var(--ink);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: none;
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 4.5rem;
+  cursor: pointer;
+}
+
+.cell:hover:enabled { background: #e9f0fc; }
+.cell:disabled { cursor: default; }
+.cell.x { color: var(--blue); }
+.cell.o { color: var(--red); }
+.cell.win { background: var(--win); }
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.actions button {
+  padding: 10px 18px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  color: white;
+  background: var(--ink);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
